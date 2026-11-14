@@ -49,7 +49,7 @@ The [Releases](https://github.com/unpins/svt-av1/releases) page has standalone b
 
 ## Build notes
 
-- **Windows:** a single `.exe`, no companion DLLs.
+- **Windows:** built with mingw-w64.
 - **No upstream features disabled** on any platform.
 - **No man pages** — SVT-AV1 ships none; run with `--help`.
 - **Very narrow video:** SVT-AV1 never finishes encoding frames 24 pixels wide or less. This is upstream behaviour and happens with any build of this version.
