@@ -8,12 +8,10 @@
 
   inputs.unpins-lib.url = "github:unpins/nix-lib";
 
-  # Single CLI upstream (`SvtAv1EncApp`). nixpkgs' `pkgsStatic.svt-av1` is
-  # already cross-clean on linux / darwin / mingw; the only override is the
-  # shared `nativeFixes.svt-av1` fix (drop `-DSVT_AV1_LTO=ON`, which leaves
-  # the static archive as LTO-IR only — non-LTO consumers like ffmpeg's
-  # pkg-config probe can't resolve the symbols). See
-  # nix-lib/native-overlay/svt-av1.nix.
+  # One program upstream (`SvtAv1EncApp`). The only override is the shared
+  # `nativeFixes.svt-av1` (nix-lib/native-overlay/svt-av1.nix), written for
+  # the ffmpeg consumer: it turns `SVT_AV1_LTO` off, which upstream otherwise
+  # uses to switch on `CMAKE_INTERPROCEDURAL_OPTIMIZATION`.
   #
   # Rename `SvtAv1EncApp` → `svt-av1`: the shipped artifact is taken from
   # `$out/bin/<pkg>`, and without the rename the build stops at
