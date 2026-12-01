@@ -49,7 +49,6 @@ The [Releases](https://github.com/unpins/svt-av1/releases) page has standalone b
 
 ## Build notes
 
-- **Windows:** built with mingw-w64.
 - **No man pages** — SVT-AV1 ships none; run with `--help`.
 - **Very narrow video:** SVT-AV1 never finishes encoding frames 24 pixels wide or less. This is upstream behaviour and happens with any build of this version.
 - **32-bit Linux (i686, armv7l):** on a machine with many cores, a large encode can stop before writing any video — SVT-AV1 starts one set of threads per core and runs out of the 4 GB a 32-bit program can address. `--lp 4` limits the threads and avoids it; the output is the same. Upstream does not support 32-bit builds (its CMake warns so); they work in our tests.
